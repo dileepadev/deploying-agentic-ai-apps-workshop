@@ -36,6 +36,7 @@ dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.24",
     "respx>=0.21",
+    "ruff>=0.12",
 ]
 # The workshop website is a separate Astro project, one level up at
 # ../website — it's built with npm, not uv, so there is no docs group here.

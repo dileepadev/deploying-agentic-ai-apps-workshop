@@ -1,0 +1,6 @@
+{
+  // Rules live in .markdownlint.json so the VS Code extension and the CLI agree.
+  // This file only sets which files the CLI checks.
+  "globs": ["**/*.md"],
+  "ignores": ["**/.venv/**", "**/node_modules/**", ".git/**"]
+}
