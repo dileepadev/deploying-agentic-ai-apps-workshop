@@ -1,6 +1,6 @@
 [project]
 name = "research-agent"
-version = "1.0.0"
+version = "1.0.1"
 description = "A multi-step AI agent, deployed the right way — workshop demo."
 readme = "README.md"
 
