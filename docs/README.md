@@ -5,6 +5,7 @@ that are useful on their own.
 
 > [!NOTE]
 > **All content in this repository was verified and up to date on 14 August 2026.**
+> The links and the Supabase key deadline were checked again on 30 December 2026.
 >
 > Free-tier limits, dashboard layouts, and model names change constantly. If
 > you're reading this much later, treat every number here as a starting point and

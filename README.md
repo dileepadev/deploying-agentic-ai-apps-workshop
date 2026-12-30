@@ -88,7 +88,7 @@ Open <http://localhost:5173>, ask a question, and watch the steps appear.
 ### Other useful commands
 
 ```bash
-cd app && uv run --extra dev pytest                # 37 tests, no keys or network needed
+cd app && uv run --extra dev pytest                # the tests, no keys or network needed
 cd client && npm run build                         # type-check + build the client
 cd website && npm install && npm run dev           # the workshop website, locally
 cd app && uv run python -m agent.manual_loop "..."  # the agent, no framework, from the CLI
@@ -103,7 +103,7 @@ cd app && uv run fastmcp dev tools/server.py        # poke the MCP tools in the 
 │   ├── main.py           the API — /runs vs /runs/naive is the whole lesson
 │   ├── agent/            the agent, plus the same loop written by hand
 │   ├── tools/            the tools, and the same tools over MCP
-│   ├── tests/            37 tests that need no API key
+│   ├── tests/            tests that need no API key
 │   └── http/             ready-made requests for driving the API by hand
 ├── client/               the client — Vite + React + TypeScript
 │   └── src/

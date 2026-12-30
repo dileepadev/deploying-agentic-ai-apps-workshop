@@ -90,8 +90,8 @@ create index if not exists steps_run_seq_idx on steps (run_id, seq);
 --                          put this in frontend code.
 --
 -- Older projects have the legacy JWT pair instead — `anon` and `service_role`,
--- same two roles under the old names. They work until Supabase retires them at
--- the end of 2026. Either way the security model below is identical.
+-- same two roles under the old names. They work until Supabase retires them
+-- in early 2027. Either way the security model below is identical.
 --
 -- Our backend uses the secret key, so it can do everything. Turning RLS on
 -- means that if anyone gets hold of the public key, they still get nothing.
