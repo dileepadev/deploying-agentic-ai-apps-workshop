@@ -6,6 +6,7 @@ than done it.
 """
 
 from unittest.mock import patch
+from uuid import UUID
 
 import pytest
 from fastapi.testclient import TestClient
@@ -13,6 +14,9 @@ from fastapi.testclient import TestClient
 import config
 from agent import research
 from main import app
+
+# A conversation id the API will accept — `runs.thread_id` is a uuid column.
+THREAD = "7d9f3c52-0c1e-4b8e-9a53-2f6f0e4d8a11"
 
 
 @pytest.fixture
@@ -112,21 +116,22 @@ def test_a_follow_up_question_stays_in_the_same_conversation(client):
     with (
         patch("db.count_thread_runs", return_value=2),
         patch(
-            "db.create_run", return_value={"id": "run-2", "thread_id": "thr-1"}
+            "db.create_run", return_value={"id": "run-2", "thread_id": THREAD}
         ) as create_run,
         patch.object(BackgroundTasks, "add_task", autospec=True) as add_task,
     ):
         response = client.post(
-            "/runs", json={"query": "why is that?", "thread_id": "thr-1"}
+            "/runs", json={"query": "why is that?", "thread_id": THREAD}
         )
 
     assert response.status_code == 202
-    assert response.json()["thread_id"] == "thr-1"
-    assert create_run.call_args[0] == ("why is that?", "thr-1")
-    assert add_task.call_args[0][4] == "thr-1"
+    assert response.json()["thread_id"] == THREAD
+    assert create_run.call_args[0] == ("why is that?", UUID(THREAD))
+    assert add_task.call_args[0][4] == THREAD
 
 
-def test_a_conversation_cannot_grow_forever(client):
+@pytest.mark.parametrize("path", ["/runs", "/runs/naive"])
+def test_a_conversation_cannot_grow_forever(client, path):
     """The other ceiling: threads are capped, and the error says what to do.
 
     Every turn re-sends the whole history, so an uncapped thread gets more
@@ -138,12 +143,25 @@ def test_a_conversation_cannot_grow_forever(client):
         patch("db.create_run") as create_run,
     ):
         response = client.post(
-            "/runs", json={"query": "one more question", "thread_id": "thr-1"}
+            path, json={"query": "one more question", "thread_id": THREAD}
         )
 
     assert response.status_code == 409
     assert "new conversation" in response.json()["detail"]
     create_run.assert_not_called()  # rejected before it cost anything
+
+
+@pytest.mark.parametrize("path", ["/runs", "/runs/naive"])
+def test_a_malformed_thread_id_is_a_422_not_a_500(client, path):
+    """Postgres would reject the insert, and that used to surface as a 500."""
+    with patch("db.create_run") as create_run:
+        response = client.post(
+            path, json={"query": "why is that?", "thread_id": "not-a-uuid"}
+        )
+
+    assert response.status_code == 422
+    assert response.json()["detail"][0]["loc"] == ["body", "thread_id"]
+    create_run.assert_not_called()
 
 
 def test_a_thread_can_be_read_back_after_a_reload(client):
@@ -192,6 +210,21 @@ async def test_a_malformed_run_id_never_reaches_the_database():
         assert await db.get_run("does-not-exist") is None
 
     http_get.assert_not_called()
+
+
+async def test_a_thread_id_is_sent_to_the_database_as_text():
+    """The API hands over a UUID, and JSON has no such type."""
+    import httpx
+
+    import db
+
+    created = httpx.Response(
+        201, json=[{"id": "run-1"}], request=httpx.Request("POST", "http://test/runs")
+    )
+    with patch.object(db._client, "post", return_value=created) as http_post:
+        await db.create_run("why is that?", UUID(THREAD))
+
+    assert http_post.call_args.kwargs["json"]["thread_id"] == THREAD
 
 
 def test_docs_page_switches_swagger_ui_to_dark(client):
