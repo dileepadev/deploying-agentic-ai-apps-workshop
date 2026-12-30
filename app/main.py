@@ -47,7 +47,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Research Agent",
     description="A deliberately slow AI agent, deployed the right way.",
-    version="1.0.0",
+    version="1.0.1",
     lifespan=lifespan,
     # Turned off so we can serve /docs ourselves below, with dark mode on.
     docs_url=None,

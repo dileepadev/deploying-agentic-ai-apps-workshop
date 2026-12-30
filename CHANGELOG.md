@@ -11,6 +11,37 @@ Changes are organized into the following categories:
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
+A maintenance release (#8): fixes for invalid input, security updates, and checks
+on every pull request.
+
+### Added
+
+- CI for pull requests: backend lint, format and tests, the client and website
+  builds, Markdown lint, and a relative link check.
+
+### Changed
+
+- Updated the backend, client and website packages that had security advisories.
+  Nine advisories remain in the website's build and diagram packages, and #5
+  explains why.
+- The docs say that Supabase retires its legacy keys in early 2027, no longer at
+  the end of 2026.
+- `VERSIONING.md` lists every place a version is written.
+
+### Fixed
+
+- A malformed `thread_id` gets a 422 instead of a 500.
+- `POST /runs/naive` respects `MAX_THREAD_TURNS`, as `POST /runs` already did.
+- The client shows a validation error, such as a question over 500 characters,
+  instead of a blank page.
+- References in the docs and code to files and commands that don't exist.
+
+### Removed
+
+- The link to `free-llm-api-resources`, which is no longer on GitHub.
+
 ## [1.0.0] - 2026-08-15
 
 The initial release (#1): a complete, working example of the workshop's one
@@ -58,5 +89,6 @@ through to two deployed frontends and the teaching site that explains it.
 <!-- v1.0.0 -->
 <!-- v0.0.1 -->
 
-[Unreleased]: https://github.com/dileepadev/deploying-agentic-ai-apps-workshop/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/dileepadev/deploying-agentic-ai-apps-workshop/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/dileepadev/deploying-agentic-ai-apps-workshop/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dileepadev/deploying-agentic-ai-apps-workshop/releases/tag/v1.0.0
