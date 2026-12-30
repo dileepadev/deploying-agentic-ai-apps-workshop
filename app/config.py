@@ -113,7 +113,7 @@ SUPABASE_URL = _required("SUPABASE_URL").rstrip("/")
 # (`sb_publishable_...`) and secret (`sb_secret_...`) keys. We want the secret
 # one — same job as `service_role`: full access, bypasses Row Level Security.
 #
-# The legacy keys still work until Supabase retires them at the end of 2026, so
+# The legacy keys still work until Supabase retires them in early 2027, so
 # we accept the old variable name too — `or` takes the first non-empty value, and
 # a project from before the change keeps working with what it already has. The
 # final `_required` only runs when both are missing, and names the one to set.

@@ -18,7 +18,7 @@ These functions are used in TWO places, and that's deliberate:
   * `app/tools/server.py` exposes the same functions over MCP, so other AI
     clients (Claude Desktop, Claude Code) can call them too.
 
-One implementation, two doors. See `website/docs/learn/mcp.md`.
+One implementation, two doors. See `website/src/content/docs/learn/mcp.mdx`.
 
 We use Wikipedia because it's free, needs no API key, and is reliable enough to
 demo in front of a room. Swap in Tavily, Brave, or your own data source later —

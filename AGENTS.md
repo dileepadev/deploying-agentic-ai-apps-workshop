@@ -2,8 +2,8 @@
 
 Canonical instructions for AI coding agents working in this repository.
 
-> This file is the **single source of truth**. `CLAUDE.md`, `.github/copilot-instructions.md`,
-> and `.cursor/rules/` intentionally contain only tool-specific notes and point back here.
+> This file is the **single source of truth**. `CLAUDE.md` and `.github/copilot-instructions.md`
+> intentionally contain only tool-specific notes and point back here.
 > Add shared rules **here only** — duplicating them causes drift and contradictory guidance.
 
 ## What this is
@@ -19,7 +19,7 @@ See [README.md](README.md) for the full picture and stack.
 
 - Python 3.11+, managed with `uv`, from `app/` — `cd app && uv sync`, `uv run <cmd>`. Don't `pip install` directly.
 - Node + npm, in two independent projects with their own lockfiles: `client/` (the frontend) and `website/` (the teaching site). They do not share dependencies — `npm install` in whichever one you're editing.
-- Lint/format: `ruff` (config in `app/pyproject.toml`).
+- Lint/format: `ruff` (config in `app/pyproject.toml`), installed by the `dev` extra.
 
 ## Coding standards
 
@@ -29,11 +29,12 @@ See [README.md](README.md) for the full picture and stack.
 
 ## Testing
 
-- `cd app && uv run --extra dev pytest` — 37 tests, no API keys or network needed. Run before calling a backend change done.
+- `cd app && uv run --extra dev pytest` — no API keys or network needed. Run before calling a backend change done.
 - Keep new tests offline (mock external calls — see `app/tests/conftest.py`).
 - `app/http/` holds `.http` request files for driving a *running* server by hand. They are not part of the
   suite and do hit the network — don't move them into `app/tests/`.
 - The client has no test suite; `cd client && npm run build` type-checks it (`tsc --noEmit`) and builds. Run it before calling a frontend change done.
+- `.github/workflows/ci.yml` runs all of this on every pull request, plus Markdown lint (`npx markdownlint-cli2`) and `python3 scripts/check_links.py`.
 
 ## Docs
 

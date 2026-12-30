@@ -120,9 +120,11 @@ Supabase renamed and reworked its keys: `anon` became the **publishable** key
 (`sb_secret_…`). Projects created before the change may still show only the
 old pair, under the **Legacy API Keys** tab.
 
-Those keep working until Supabase retires them at the end of 2026. Paste the
-`service_role` key into `SUPABASE_SECRET_KEY` and carry on — everything in
-this workshop behaves the same.
+Those keep working until Supabase
+[retires them in early 2027](https://supabase.com/docs/guides/getting-started/api-keys).
+Paste the `service_role` key into `SUPABASE_SECRET_KEY` and carry on —
+everything in this workshop behaves the same. If you deploy it and want it to
+keep running, create a secret key and swap it in before then.
 
 </Aside>
 
