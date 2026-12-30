@@ -13,6 +13,7 @@ Run locally (from app/):
 """
 
 from contextlib import asynccontextmanager
+from uuid import UUID
 
 from fastapi import BackgroundTasks, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -112,7 +113,10 @@ class RunRequest(BaseModel):
     # Omit it to start a new conversation; send back the one you were given to
     # continue the last. That single optional field is the entire difference
     # between "a question box" and "an agent you can talk to".
-    thread_id: str | None = None
+    #
+    # Typed as a UUID because the column is one: a malformed id gets a 422 here
+    # instead of a database error, and a 500, further in.
+    thread_id: UUID | None = None
 
 
 # -----------------------------------------------------------------------------
@@ -161,6 +165,27 @@ async def health():
 # -----------------------------------------------------------------------------
 
 
+async def _refuse_full_thread(thread_id: UUID | None) -> None:
+    """409 if the conversation has used up its turns.
+
+    Refused here rather than in the agent. A guardrail the user can act on
+    ("start a new one") belongs in front of the work, not three minutes into a
+    run that was doomed anyway.
+    """
+    if thread_id is None:
+        return
+
+    if await db.count_thread_runs(str(thread_id)) >= config.MAX_THREAD_TURNS:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                f"This conversation has reached {config.MAX_THREAD_TURNS} "
+                f"turns. Every turn re-sends the whole history, so threads "
+                f"can't grow forever — start a new conversation."
+            ),
+        )
+
+
 @app.post("/runs", status_code=202)
 async def create_run(body: RunRequest, background: BackgroundTasks):
     """Accept the job and get out of the way.
@@ -169,21 +194,7 @@ async def create_run(body: RunRequest, background: BackgroundTasks):
     I have not finished it." The response comes back in about 200ms no matter
     how long the agent ends up taking.
     """
-    # Refuse a conversation that has grown too long, here rather than in the
-    # agent. A guardrail the user can act on ("start a new one") belongs in
-    # front of the work, not three minutes into a run that was doomed anyway.
-    if body.thread_id:
-        turns = await db.count_thread_runs(body.thread_id)
-        if turns >= config.MAX_THREAD_TURNS:
-            raise HTTPException(
-                status_code=409,
-                detail=(
-                    f"This conversation has reached {config.MAX_THREAD_TURNS} "
-                    f"turns. Every turn re-sends the whole history, so threads "
-                    f"can't grow forever — start a new conversation."
-                ),
-            )
-
+    await _refuse_full_thread(body.thread_id)
     run = await db.create_run(body.query, body.thread_id)
 
     # Queue the slow work to run AFTER this response has been sent.
@@ -243,6 +254,7 @@ async def create_run_naive(body: RunRequest):
 
     Raising the timeout doesn't fix this. It just moves the wall.
     """
+    await _refuse_full_thread(body.thread_id)
     run = await db.create_run(body.query, body.thread_id)
     # <-- blocks for 30-60 seconds
     await research.run_agent(run["id"], body.query, run["thread_id"])

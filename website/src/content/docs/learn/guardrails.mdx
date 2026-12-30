@@ -71,13 +71,11 @@ Every turn re-sends the whole history, so a long thread costs more per question
 than a short one and eventually stops fitting in the context window at all:
 
 ```python title="app/main.py"
-if body.thread_id:
-    turns = await db.count_thread_runs(body.thread_id)
-    if turns >= config.MAX_THREAD_TURNS:
-        raise HTTPException(status_code=409, detail="...start a new conversation.")
+if await db.count_thread_runs(str(thread_id)) >= config.MAX_THREAD_TURNS:
+    raise HTTPException(status_code=409, detail="...start a new conversation.")
 ```
 
-Note *where* it is: in the request handler, before the work is queued. A limit
+Note *where* it is: in the request handlers, before any work starts. A limit
 the user can act on belongs in front of the job, not three minutes into a run
 that was doomed when it started.
 
@@ -124,10 +122,12 @@ to rotate one key rather than everything at once.
 ```python title="app/main.py"
 class RunRequest(BaseModel):
     query: str = Field(min_length=3, max_length=500)
+    thread_id: UUID | None = None
 ```
 
 A two-character query gets a `422` without ever reaching the model. A 50,000
-character query can't be used to drain your token budget.
+character query can't be used to drain your token budget. A malformed
+`thread_id` is refused the same way, instead of failing inside the database.
 
 It doesn't feel like a guardrail, but it's the only one on this page that stops
 a problem **before you've paid for it.**

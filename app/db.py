@@ -63,7 +63,7 @@ def _check(response: httpx.Response) -> Any:
 # -----------------------------------------------------------------------------
 
 
-async def create_run(query: str, thread_id: str | None = None) -> dict:
+async def create_run(query: str, thread_id: UUID | None = None) -> dict:
     """Insert a queued run and return it. This is the fast part —
     it's the only database work that happens inside the user's request.
 
@@ -73,7 +73,7 @@ async def create_run(query: str, thread_id: str | None = None) -> dict:
     """
     row: dict[str, Any] = {"query": query, "status": "queued"}
     if thread_id:
-        row["thread_id"] = thread_id
+        row["thread_id"] = str(thread_id)  # JSON has no uuid type
 
     rows = _check(
         await _client.post(
