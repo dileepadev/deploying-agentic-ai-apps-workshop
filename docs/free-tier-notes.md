@@ -1,7 +1,8 @@
 # Free-tier notes
 
 > [!IMPORTANT]
-> **Verified and up to date on 14 August 2026.**
+> **Verified and up to date on 14 August 2026.** The links and the Supabase key
+> deadline were checked again on 30 December 2026. The limits were not.
 >
 > Free-tier limits change constantly. Every figure below is marked with how much you
 > should trust it: 🟢 stable, 🟡 roughly right, 🔴 expires fast — re-check before you
@@ -24,9 +25,9 @@ lesson.
 | "Gemini free tier is generous" | 🟡 True but vague | Give the shape, not exact digits: *free tier is limited per **minute**, per **day**, and per **token**, and one agent run is 5–10 requests — so 40 people on one key dies instantly.* |
 | "Render free web services" | 🟢 Broadly stable | Free web services **spin down when idle** and take ~a minute to cold-start, run on a small CPU slice, and have an **ephemeral filesystem** — anything written to disk is gone on restart. The small CPU slice is the surprise: fine for I/O-bound agent work (you're waiting on the LLM anyway), bad for anything CPU-heavy. |
 | "Supabase free tier" | 🟢 Verified 14 Aug 2026 | Free projects pause when database activity is too low across a **7-day window**; Supabase emails a warning first, then a confirmation. Manual **Resume project** to bring it back, and you have **90 days** before the backup is dropped. A few requests a day is enough to stay awake. Competition-critical: a paused project on judging day looks exactly like a broken project. **Say this twice.** |
-| "Supabase anon / service_role keys" | 🔴 Outdated naming | Supabase replaced them with **publishable** (`sb_publishable_…`) and **secret** (`sb_secret_…`) keys. Legacy keys still work until **end of 2026**, so the room will have a mix of both — say the role ("the one that bypasses RLS"), not just the name. Keys now live under **Settings → API Keys**; the project URL is behind the **Connect** button. |
+| "Supabase anon / service_role keys" | 🔴 Outdated naming | Supabase replaced them with **publishable** (`sb_publishable_…`) and **secret** (`sb_secret_…`) keys. Legacy keys still work until **early 2027** (checked 30 Dec 2026; it used to say end of 2026), so the room will have a mix of both — say the role ("the one that bypasses RLS"), not just the name. Keys now live under **Settings → API Keys**; the project URL is behind the **Connect** button. |
 | "Groq for high-speed responses" | 🟡 Worth a contrast slide | Groq is superb for **short, fast turns**. But an agent carries a fat context — system prompt + tool schemas + full history — on *every* turn, so a token-per-minute budget drains far faster than a request-per-minute budget. Gemini's larger token budget suits long agent loops better. This framing survives whatever the current numbers are. |
-| "Gemini is the only free option" | 🔴 Not true, and someone will say so | Gemini is our **default**, not the only choice. Cerebras, OpenRouter and Groq all give keys without a card, and `LLM_PROVIDER` switches between them without a code change. Say *"the one I'd hand a room of 40 people"* and point at [Stack · Model providers](../website/src/content/docs/stack/llm-providers.mdx). Have [free-llm-api-resources](https://github.com/cheahjs/free-llm-api-resources) open in a tab. |
+| "Gemini is the only free option" | 🔴 Not true, and someone will say so | Gemini is our **default**, not the only choice. Cerebras, OpenRouter and Groq all give keys without a card, and `LLM_PROVIDER` switches between them without a code change. Say *"the one I'd hand a room of 40 people"* and point at [Stack · Model providers](../website/src/content/docs/stack/llm-providers.mdx). |
 | "Use GitHub Models, it's free with your GitHub account" | 🔴 **Dead.** Retired 30 July 2026 | Do not recommend it — the inference API no longer answers and Pydantic AI has deprecated the provider. It's a *great* five-second story though: it was the standard free recommendation for a year, and it's why every number in this deck carries a verification date. |
 | "If my key rate-limits, the demo is over" | 🟢 No longer true — rehearse it | Set `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, redeploy, confirm with `/health` (it reports the provider back). **Have a second provider's key ready in a text file before you start.** Practise the switch once the night before; it takes about a minute on Render. |
 | "Vercel can't run this" | 🟡 Needs the precise version | It runs FastAPI fine. What it can't safely do is **background work after the response** — `waitUntil` is still bounded by the function's timeout. Say *"CPU is rented per request"*, not *"Vercel is limited"*. The number moves; the shape doesn't. |
@@ -51,7 +52,6 @@ lesson.
 | 🔴 OpenRouter | Which models are still `:free`, and their throttle | <https://openrouter.ai/models?max_price=0> |
 | 🔴 Cerebras | Free-tier limits and current model names | <https://cloud.cerebras.ai> |
 | 🟡 Tavily | Monthly free credit allowance, and that `tavily_search` is still the tool name on their MCP server | <https://app.tavily.com> |
-| 🔴 All providers | The current shape of the free-LLM landscape | <https://github.com/cheahjs/free-llm-api-resources> |
 | 🟢 GitHub Pages | Soft bandwidth/build limits | <https://docs.github.com/pages/getting-started-with-github-pages/about-github-pages> |
 | 🟡 HF Spaces | Free CPU hardware and the idle-sleep window | <https://huggingface.co/docs/hub/spaces-overview> |
 | 🔴 Vercel | Hobby `maxDuration` and the active-CPU cap | <https://vercel.com/docs/functions/limitations> |
