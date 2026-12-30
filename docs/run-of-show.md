@@ -30,7 +30,7 @@ running live.**
 > Slide numbers match the deck as it stands (42 slides). Each block starts on its
 > divider slide, and **`A`** jumps to the agenda from anywhere — the block you were
 > in stays marked, so you can take a tangent and find your way back.
-
+>
 > **Two slides are cuttable if the clock is against you:** 27 (conversations) and
 > 33 (MCP both directions). Both are better demonstrated than explained — see the
 > runbook — so if you're behind, skip the slide and do the fifteen-second live

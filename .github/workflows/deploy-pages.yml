@@ -58,22 +58,10 @@ jobs:
         run: npm run build
 
       - name: Sanity-check the build
-        # Fail here rather than shipping a site with a missing deck.
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}
-        run: |
-          set -euo pipefail
-          for page in index.html slides/index.html demo/index.html deck/index.html; do
-            test -f "_site/$page" || { echo "missing: $page"; exit 1; }
-          done
-          slides=$(grep -o '<section[^>]*class="[^"]*slide' _site/slides/index.html | wc -l)
-          echo "deck contains $slides slides"
-          test "$slides" -ge 30 || { echo "deck looks truncated"; exit 1; }
-          # The client is a built bundle now, not a hand-written file. If the
-          # --base flag ever stops matching the Pages sub-path, the page loads
-          # blank with a 404 on its own JS — catch that here instead of live.
-          grep -q "$BASE_PATH/demo/assets/" _site/demo/index.html \
-            || { echo "demo client built with the wrong base path"; exit 1; }
+        # Fail here rather than shipping a site with a missing deck. CI runs the
+        # same script on every pull request.
+        working-directory: .
+        run: bash scripts/check_site.sh "/${{ github.event.repository.name }}"
 
       - uses: actions/configure-pages@v6
 
