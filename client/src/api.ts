@@ -77,7 +77,13 @@ async function describe(response: Response): Promise<HttpError> {
   // FastAPI puts its message in `detail`; anything else we show raw.
   let detail = body.slice(0, 300);
   try {
-    detail = (JSON.parse(body) as { detail?: string }).detail ?? detail;
+    const parsed = (JSON.parse(body) as { detail?: string | { msg: string }[] })
+      .detail;
+    // A 422 is a list with one object per invalid field, not a string. Hand
+    // that to React as it is and it throws, taking the whole page with it.
+    detail = Array.isArray(parsed)
+      ? parsed.map((problem) => problem.msg).join("\n")
+      : (parsed ?? detail);
   } catch {
     // Not JSON — a proxy's HTML error page, most likely. Show it as-is.
   }
