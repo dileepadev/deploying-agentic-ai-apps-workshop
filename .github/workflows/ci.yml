@@ -1,0 +1,98 @@
+name: CI
+
+# The deploy workflows only run after a push to main, when it is too late to
+# find out that something is broken. This runs the same checks beforehand.
+# None of it needs a key: the tests are offline by design.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    name: Backend (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        # The floor in app/pyproject.toml, and a current version.
+        python: ["3.11", "3.13"]
+    defaults:
+      run:
+        working-directory: app
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.0.1
+        with:
+          enable-cache: true
+          cache-dependency-glob: app/uv.lock
+
+      - name: Install
+        run: uv sync --locked --extra dev
+
+      - name: Lint
+        run: uv run --locked --extra dev ruff check .
+
+      - name: Check formatting
+        run: uv run --locked --extra dev ruff format --check .
+
+      - name: Test
+        run: uv run --locked --extra dev pytest
+
+  web:
+    name: Client, website and deck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            website/package-lock.json
+            client/package-lock.json
+
+      - name: Type-check and build the client
+        working-directory: client
+        run: |
+          npm ci
+          npm run build
+
+      - name: Build the website, the deck and the demo
+        working-directory: website
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Check the build
+        run: bash scripts/check_site.sh "/${{ github.event.repository.name }}"
+
+  docs:
+    name: Markdown and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Lint Markdown
+        uses: DavidAnson/markdownlint-cli2-action@v25
+
+      - name: Check relative links and anchors
+        run: python3 scripts/check_links.py
