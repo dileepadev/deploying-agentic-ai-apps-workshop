@@ -8,7 +8,11 @@ Your agent works beautifully on localhost. Then you deploy it, someone clicks
 "Run", and 30 seconds later the request dies with a 504.
 
 This repo is about the one architectural decision that fixes that — and a
-complete, working, deployed example of it.
+complete, working example of it that you deploy yourself.
+
+The [workshop site](https://dileepadev.github.io/deploying-agentic-ai-apps-workshop/)
+is online. There is no public copy of the agent, so its demo page needs a backend
+of your own.
 
 ## The one idea
 
@@ -98,7 +102,7 @@ cd app && uv run fastmcp dev tools/server.py        # poke the MCP tools in the 
 ## What's in here
 
 ```text
-├── app/                  the deployed application — its own uv project
+├── app/                  the application you deploy — its own uv project
 │   ├── pyproject.toml    dependencies, pinned by app/uv.lock
 │   ├── main.py           the API — /runs vs /runs/naive is the whole lesson
 │   ├── agent/            the agent, plus the same loop written by hand

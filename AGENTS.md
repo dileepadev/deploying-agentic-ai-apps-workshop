@@ -9,7 +9,7 @@ Canonical instructions for AI coding agents working in this repository.
 ## What this is
 
 A 90-minute workshop teaching one idea: **never run an agent inside the HTTP
-request**. `app/` is the deployed FastAPI + Pydantic AI backend — including its
+request**. `app/` is the FastAPI + Pydantic AI backend — including its
 own `pyproject.toml`, tests, and `.http` request files — `client/` is the
 Vite + React frontend, `website/` is the Astro teaching site, and `client/` and
 `slides/` are single-sourced into it.
