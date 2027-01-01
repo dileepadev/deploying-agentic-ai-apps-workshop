@@ -1,4 +1,4 @@
-# app/ — the deployed application
+# app/ — the application you deploy
 
 The FastAPI + Pydantic AI backend this whole workshop is about. It's a
 self-contained [uv](https://docs.astral.sh/uv/) project — its `pyproject.toml`,
