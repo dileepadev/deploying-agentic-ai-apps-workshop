@@ -1,7 +1,7 @@
 {
   "name": "workshop-website",
   "type": "module",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "scripts": {
     "sync": "node scripts/sync-assets.mjs",
