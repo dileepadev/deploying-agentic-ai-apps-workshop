@@ -48,7 +48,7 @@ All notable changes are documented in the [CHANGELOG.md](CHANGELOG.md) file.
    - `version=` in `app/main.py`
    - `client/` and `website/`, with `npm version 1.2.0 --no-git-tag-version` in each
 4. Commit changes with a version-related message (e.g. `chore: Release v1.2.0`)
-5. Merge into `main`. This deploys the website, the client and the backend
+5. Merge into `main`. This deploys the website. The client and the backend only deploy when you start their workflows
 6. Tag the release:
 
    ```bash
