@@ -13,6 +13,24 @@ Changes are organized into the following categories:
 
 - Changes for the next release are available in development branches.
 
+## [v1.0.2] - 2027-01-01
+
+The Vercel and FastAPI Cloud projects behind this repository are shut down to
+stay within the free limits (#14). The workshop and its code work as in v1.0.1.
+
+### Changed - v1.0.2
+
+- The Vercel and FastAPI Cloud workflows run only when somebody starts them. Both
+  files and the page about GitHub deployments say how to deploy on every push.
+
+### Fixed - v1.0.2
+
+- Pushes to `main` no longer start deploys that fail.
+- The README and the website no longer call the example deployed. The README says
+  that the demo page needs a backend of your own.
+- The steps for naming GitHub deployments say that a fork has to change the
+  repository name in both workflows.
+
 ## [v1.0.1] - 2026-12-31
 
 A maintenance release (#8): fixes for invalid input, security updates, and checks
@@ -87,6 +105,7 @@ through to two deployed frontends and the teaching site that explains it.
 <!-- e.g., -->
 <!-- Unreleased -->
 <!-- v2.0.0 -->
+<!-- v1.0.2 -->
 <!-- v1.0.1 -->
 <!-- v1.0.0 -->
 <!-- v0.0.1 -->
@@ -94,3 +113,4 @@ through to two deployed frontends and the teaching site that explains it.
 [Unreleased]: https://github.com/dileepadev/deploying-agentic-ai-apps-workshop/branches
 [v1.0.0]: https://github.com/dileepadev/deploying-agentic-ai-apps-workshop/releases/tag/v1.0.0
 [v1.0.1]: https://github.com/dileepadev/deploying-agentic-ai-apps-workshop/releases/tag/v1.0.1
+[v1.0.2]: https://github.com/dileepadev/deploying-agentic-ai-apps-workshop/releases/tag/v1.0.2
