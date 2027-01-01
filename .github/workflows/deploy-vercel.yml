@@ -9,15 +9,20 @@ name: Deploy client to Vercel
 # client. GitHub can't rename an environment after it exists either, so owning
 # the deploy here is the only way to pick the label: see `environment.name`.
 #
-# Turn the integration off first — Vercel → Project → Settings → Git →
-# Disconnect — or every push to main deploys twice, once under each name.
+# It only runs when somebody starts it, because this repo's Vercel project is
+# shut down to stay within the free limits. With a project of your own and its
+# three secrets in place, add this to deploy on every push to main:
+#
+#   push:
+#     branches: [main]
+#     paths:
+#       - "client/**"
+#       - ".github/workflows/deploy-vercel.yml"
+#
+# Then turn the integration off — Vercel → Project → Settings → Git →
+# Disconnect — or every push deploys twice, once under each name.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "client/**"
-      - ".github/workflows/deploy-vercel.yml"
   workflow_dispatch:
 
 permissions:

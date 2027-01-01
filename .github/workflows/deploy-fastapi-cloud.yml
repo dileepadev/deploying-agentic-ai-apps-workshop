@@ -6,7 +6,17 @@ name: Deploy agent to FastAPI Cloud
 # providers it is. Deploying from here lets `environment.name` below say
 # "Production – FastAPI" instead.
 #
-# Disconnect the repo first — FastAPI Cloud → App → Settings → Source
+# It only runs when somebody starts it, because this repo's FastAPI Cloud app is
+# shut down to stay within the free limits. With an app of your own and its two
+# secrets in place, add this to deploy on every push to main:
+#
+#   push:
+#     branches: [main]
+#     paths:
+#       - "app/**"
+#       - ".github/workflows/deploy-fastapi-cloud.yml"
+#
+# Then disconnect the repo — FastAPI Cloud → App → Settings → Source
 # Repository → Disconnect — or each push deploys twice under two names.
 #
 # The CLI is already in the dependency tree: `fastapi[standard]` pulls in
@@ -14,11 +24,6 @@ name: Deploy agent to FastAPI Cloud
 # extra install, exactly as it does on your own machine.
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "app/**"
-      - ".github/workflows/deploy-fastapi-cloud.yml"
   workflow_dispatch:
 
 permissions:

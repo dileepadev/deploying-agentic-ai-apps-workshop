@@ -65,6 +65,16 @@ That's the entire mechanism. Two workflows now do the deploying:
 Both use the providers' own CLIs, so the build is the same build — only the
 trigger moved.
 
+<Aside type="note" title="Here, both wait for you to start them">
+
+This repository's own Vercel project and FastAPI Cloud app are shut down to stay
+within the free limits. Its two workflows therefore only have a
+`workflow_dispatch` trigger: they run from the Actions tab, and not on a push.
+The comment at the top of each file has the `push` trigger to add back once you
+have a project and its secrets.
+
+</Aside>
+
 <Aside type="caution" title="Turn the integration off, or you get both">
 
 The workflows don't replace the native integrations, they race them. Until you
@@ -133,8 +143,12 @@ problem you started with, plus a wasted build.
    </TabItem>
    </Tabs>
 
-4. **Push, and check the Deployments tab.** Two entries, named for their hosts,
-   each linking to the live URL.
+4. **Point the workflows at your fork.** Each job has an `if:` line with this
+   repository's name. Put yours there, or the job is skipped. To deploy on every
+   push, add the `push` trigger from the comment at the top of the file.
+
+5. **Run both, and check the Deployments tab.** Two entries, named for their
+   hosts, each linking to the live URL.
 
 </Steps>
 

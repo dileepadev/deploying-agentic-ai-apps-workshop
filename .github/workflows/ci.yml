@@ -1,7 +1,7 @@
 name: CI
 
-# The deploy workflows only run after a push to main, when it is too late to
-# find out that something is broken. This runs the same checks beforehand.
+# The website only deploys after a push to main, when it is too late to find
+# out that something is broken. This runs the same checks beforehand.
 # None of it needs a key: the tests are offline by design.
 
 on:
